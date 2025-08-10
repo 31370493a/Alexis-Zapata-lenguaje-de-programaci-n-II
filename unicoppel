@@ -1,0 +1,68 @@
+create database unicoppel
+use unicoppel
+
+go
+
+create table Empleado (
+id int primary key,
+Numero_de_empleado varchar(20),
+Nombre varchar(15) not null,
+Apellido_paterno varchar(30) not null,
+Apellido_materno varchar(30) not null,
+Fecha_Nacimineto char(10),
+RFC varchar(13) unique not null,
+Centro_de_trabajo varchar(40),
+Nombre_del_puesto varchar(40),
+Descripción_del_puesto varchar(40),
+Directivo varchar(5)
+);
+
+create table Directivos(
+id char(10) primary key,
+Numero_de_centro_a_cargo varchar(10),
+Prestaciones varchar(20)
+);
+
+create table puesto(
+id char(10) primary key,
+Puesto varchar(30),
+Descripción_del_puesto varchar(50)
+);
+
+create table Centro_de_trabajo(
+id char(10) primary key,
+numero_de_centro_de_trabajo varchar(50),
+Nombre_centro varchar(30),
+Ciudad varchar(20),
+);
+
+
+insert into Empleado ( id, Numero_de_empleado, Nombre, Apellido_paterno, Apellido_materno, Fecha_Nacimineto, RFC, Centro_de_trabajo, Nombre_del_puesto, Descripción_del_puesto, Directivo)
+values ('1', '97453627', 'Miguel', 'Flores', 'Ramirez', '27-02-1987', 'FORM8702278Y3', '235345', 'administrativo', 'vendedor', 'no'),
+
+('2', '96483752', 'Jose', 'Ramos', 'Canto', '13/04/1992', 'RACJ920313865','245230','administrativo','gerente', 'si'),
+
+ ('3', '90032588', 'Alexis', 'Zapata', 'Barbis', '27/04/1993', 'ZABA930227586', '245230', 'staff', 'tecnico de mantenimiento', 'no'),
+
+ ('4','98765434', 'Victor', 'Mena', 'Santos', '14/07/1973', 'MESV730714QG8', '245235', 'staff', 'tecnico de mantenimiento', 'no'),
+
+('5', '90234567', 'Minerva', 'Sarmiento', 'Contreras', '01/03/1996', 'SACM960301788', '303501', 'administrativo', 'gerente', 'si');
+
+insert into Directivos( id, Numero_de_centro_a_cargo, prestaciones)
+values ('1','000201','si'),
+       ('2','049001','si');
+
+       insert into puesto( id, Puesto, Descripción_del_puesto)
+values ('1','administrativo','vendedor'),
+       ('2','administrativo','gerente'),
+       ('3','staff','tecnico de mantenimiento'),
+       ('4','staff','tecnico de mantenimiento'),
+       ('5','administrativo','gerente');
+
+       insert into Centro_de_trabajo( id,numero_de_centro_de_trabajo, Nombre_centro, Ciudad)
+values ('1','000201','Tienda Ageles flores Ropa', 'culiacan'),
+       ('2','000202','Tienda Ageles flores muebles', 'culiacan'),
+       ('3','000203','Tienda Ageles flores cajas', 'culiacan'),
+       ('4','049001','la priavera Ropa','culiacan'),
+       ('5','049001','la primavera Muebles', 'culiacan'),
+       ('6','049002','la primavera Cajas', 'culiacan');
